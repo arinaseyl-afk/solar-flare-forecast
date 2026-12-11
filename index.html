@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b14">
+    <meta name="description" content="Explore solar flares and an educational, historical-activity-based solar flare outlook.">
+    <title>Solara — Solar Activity Explorer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Solara home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>SOLARA<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="active" href="#forecast">Forecast</a>
+          <a href="#explorer">Flare explorer</a>
+          <a href="#learn">Learn</a>
+        </nav>
+        <a class="status-pill" href="#forecast"><span class="status-dot"></span> CYCLE 25 · HISTORICAL MODEL</a>
+      </header>
+
+      <main>
+        <section class="hero" id="forecast">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> SPACE WEATHER, MADE VISIBLE</p>
+            <h1>Read the Sun.<br><span>See what’s next.</span></h1>
+            <p class="hero-description">An interactive look at solar flares, grounded in the rise and fall of historical solar activity.</p>
+            <a class="text-link" href="#learn">Get to know our star <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="hero-sun"><div class="hero-sun-core"></div></div>
+            <span class="orbit-label label-top">8 MIN 20 SEC</span>
+            <span class="orbit-label label-bottom">EARTH · 1 AU</span>
+          </div>
+          <div class="hero-caption"><span class="caption-dash"></span> OUR STAR IS ALWAYS IN MOTION</div>
+        </section>
+
+        <section class="forecast-section section-block" aria-labelledby="forecast-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / ACTIVITY OUTLOOK</p>
+              <h2 id="forecast-title">A pulse on solar activity</h2>
+            </div>
+            <p class="section-note"><span class="status-dot"></span> EDUCATIONAL MODEL <span class="note-separator">·</span> NOT A SPACE-WEATHER ALERT</p>
+          </div>
+
+          <div class="forecast-grid">
+            <article class="panel forecast-panel">
+              <div class="panel-topline">
+                <span class="panel-label">ESTIMATED FLARE POTENTIAL</span>
+                <span class="model-badge"><span aria-hidden="true">✳</span> HISTORICAL TREND</span>
+              </div>
+              <div class="forecast-main">
+                <div class="forecast-score" id="forecast-score">—<span>/ 100</span></div>
+                <div class="forecast-reading">
+                  <span class="reading-label">CURRENT OUTLOOK</span>
+                  <strong id="forecast-level">Calculating…</strong>
+                  <span id="forecast-window">Next 24 hours · indicative</span>
+                </div>
+              </div>
+              <div class="meter" role="meter" aria-label="Estimated solar flare potential" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="meter-fill" id="meter-fill"></span>
+                <span class="meter-marker" id="meter-marker"></span>
+              </div>
+              <div class="meter-scale"><span>QUIET</span><span>ACTIVE</span><span>INTENSE</span></div>
+              <div class="forecast-divider"></div>
+              <div class="probability-row">
+                <span>Activity context</span>
+                <strong id="context-reading">—</strong>
+              </div>
+              <p class="model-caveat">This is a simple activity-index estimate, not a calibrated probability or operational forecast. Flares can’t be predicted precisely from sunspot averages alone.</p>
+            </article>
+
+            <article class="panel history-panel">
+              <div class="panel-topline">
+                <span class="panel-label">SOLAR CYCLE 25</span>
+                <span class="chart-units">YEARLY SUNSPOT NUMBER · SSN</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="history-chart" role="img" aria-label="Chart of yearly average sunspot numbers from 2019 to 2024"></canvas>
+                <div class="chart-tooltip" id="chart-tooltip" aria-live="polite"></div>
+              </div>
+              <div class="chart-legend"><span class="legend-dot"></span> YEARLY AVERAGE SUNSPOT NUMBER <span class="legend-source">SILSO · CYCLE 25</span></div>
+            </article>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-copy">
+              <label for="activity-slider">Adjust the current activity index</label>
+              <span>Explore how a more active Sun changes the model’s outlook.</span>
+            </div>
+            <div class="slider-wrap">
+              <input id="activity-slider" type="range" min="0" max="200" value="140" aria-describedby="activity-value">
+              <span class="slider-value" id="activity-value">140 SSN</span>
+            </div>
+            <label class="sr-only" for="timeframe-select">Forecast timeframe</label>
+            <select id="timeframe-select" aria-label="Forecast timeframe">
+              <option value="24">Next 24 hours</option>
+              <option value="72">Next 72 hours</option>
+              <option value="168">Next 7 days</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="explorer-section section-block" id="explorer" aria-labelledby="explorer-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / FLARE EXPLORER</p>
+              <h2 id="explorer-title">A closer look at an eruption</h2>
+            </div>
+            <p class="section-subtitle">A flare is a sudden, brilliant release of energy from the Sun’s magnetic field.</p>
+          </div>
+          <div class="explorer-grid">
+            <div class="solar-stage">
+              <canvas id="flare-canvas" role="img" aria-label="Animated illustration of a solar flare erupting from the Sun"></canvas>
+              <div class="stage-label"><span class="pulse-dot"></span> MAGNETIC RECONNECTION · SIMULATED</div>
+              <div class="stage-scale">NOT TO SCALE</div>
+            </div>
+            <div class="explorer-info">
+              <div class="flare-class">
+                <span class="flare-class-letter" id="flare-class-letter">M</span>
+                <div><span class="reading-label">FLARE CLASS</span><strong id="flare-class-name">M-class · moderate</strong></div>
+              </div>
+              <p id="flare-description">A medium-strength burst of radiation brightens the solar atmosphere. Stronger events can cause brief radio blackouts on the sunlit side of Earth.</p>
+              <div class="class-scale" aria-label="Solar flare classes from weakest to strongest">
+                <span class="class-tag class-a">A</span><span class="class-tag class-b">B</span><span class="class-tag class-c">C</span><span class="class-tag class-m selected">M</span><span class="class-tag class-x">X</span>
+              </div>
+              <p class="scale-caption">A · B · C · M · X <span>increasing X-ray intensity</span></p>
+              <button class="button button-primary" id="flare-toggle" type="button" aria-pressed="true">
+                <span class="play-icon" aria-hidden="true">Ⅱ</span><span>Pause animation</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="learn-section section-block" id="learn" aria-labelledby="learn-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / SOLAR FLARES 101</p>
+              <h2 id="learn-title">Small star. Big energy.</h2>
+            </div>
+            <p class="section-subtitle">The Sun is dynamic. Here’s what happens when its magnetic field snaps and reconnects.</p>
+          </div>
+          <div class="learn-grid">
+            <article class="learn-card">
+              <span class="card-number">01</span>
+              <span class="learn-icon" aria-hidden="true">⌁</span>
+              <h3>Magnetic tension</h3>
+              <p>Twisted magnetic field lines in active regions store energy above the Sun’s surface.</p>
+            </article>
+            <article class="learn-card">
+              <span class="card-number">02</span>
+              <span class="learn-icon" aria-hidden="true">✳</span>
+              <h3>Sudden release</h3>
+              <p>When field lines reconnect, energy races outward as light, heat and fast-moving particles.</p>
+            </article>
+            <article class="learn-card">
+              <span class="card-number">03</span>
+              <span class="learn-icon" aria-hidden="true">◉</span>
+              <h3>Earth’s response</h3>
+              <p>Radiation reaches Earth in about 8 minutes. Some eruptions can disrupt radio, navigation and satellites.</p>
+            </article>
+          </div>
+          <div class="fact-strip"><span class="fact-symbol" aria-hidden="true">↗</span><p>A solar flare is an intense burst of <strong>radiation</strong>. A coronal mass ejection (CME) is a much larger cloud of solar material—related, but not the same thing.</p><a href="https://www.swpc.noaa.gov/phenomena/solar-flares-radio-blackouts" target="_blank" rel="noreferrer">NOAA SWPC explainer <span aria-hidden="true">↗</span></a></div>
+        </section>
+
+        <section class="assistant-section section-block" id="assistant" aria-labelledby="assistant-title">
+          <div class="assistant-intro">
+            <p class="eyebrow">04 / YOUR SOLAR GUIDE</p>
+            <h2 id="assistant-title">Curious about the Sun?</h2>
+            <p>Ask a question. Your guide answers from a small, built-in solar science library—no account or AI service required.</p>
+            <div class="assistant-avatar" aria-hidden="true"><span class="avatar-spark">✳</span></div>
+          </div>
+          <div class="assistant-chat panel">
+            <div class="chat-header"><span class="chat-presence"></span><div><strong>Solara guide</strong><span>READY TO EXPLORE</span></div><span class="chat-local">LOCAL GUIDE</span></div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversation">
+              <div class="message assistant-message"><span class="message-avatar">S</span><p>Hi! I can explain flare classes, how flares affect Earth, the solar cycle, and what this outlook means. What are you wondering about?</p></div>
+            </div>
+            <div class="quick-questions" aria-label="Suggested questions">
+              <button type="button" data-question="What is a solar flare?">What is a flare?</button>
+              <button type="button" data-question="How does this forecast work?">How does this forecast work?</button>
+              <button type="button" data-question="Can a flare hurt us?">Can a flare hurt us?</button>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <label class="sr-only" for="chat-input">Ask the solar guide a question</label>
+              <input id="chat-input" type="text" maxlength="240" placeholder="Ask a question about the Sun…" autocomplete="off">
+              <button type="submit" aria-label="Send question"><span aria-hidden="true">↑</span></button>
+            </form>
+            <p class="assistant-disclaimer">Educational answers only · Not a live AI or space-weather alert service</p>
+          </div>
+        </section>
+
+        <aside class="notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p><strong>About this outlook</strong> The visualization uses yearly sunspot numbers as a broad proxy for solar-cycle activity. It is not trained on flare-event records, does not ingest live observations, and cannot predict individual flares. For current conditions, consult <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noreferrer">NOAA’s Space Weather Prediction Center</a>.</p>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span></span><span>SOLARA<span class="brand-period">.</span></span></a>
+        <span>BUILT FOR CURIOSITY · DATA: SILSO SUNSPOT INDEX, CYCLE 25</span>
+        <a href="#forecast">BACK TO TOP ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
